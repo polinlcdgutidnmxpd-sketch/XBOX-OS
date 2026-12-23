@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XBOX OS</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #107c10;
+  padding: 25px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+main {
+  padding: 20px;
+}
+
+h2 {
+  color: #50d050;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 17px;
+  margin: 12px 0;
+  background: #107c10;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 18px;
+}
+
+button:active {
+  background: #20aa20;
+}
+
+.card {
+  background: #252525;
+  padding: 18px;
+  margin: 12px 0;
+  border-radius: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>🎮 XBOX OS</header>
+
+<main id="home">
+<h2>Главный экран</h2>
+
+<div class="card">
+<h3>Добро пожаловать!</h3>
+<p>Твоя игровая система XBOX OS.</p>
+</div>
+
+<button onclick="show('games')">🎮 Игры</button>
+<button onclick="show('store')">🛒 Магазин</button>
+<button onclick="show('profile')">👤 Профиль</button>
+<button onclick="show('settings')">⚙️ Настройки</button>
+</main>
+
+<main id="games" hidden>
+<h2>🎮 Игры</h2>
+<button onclick="show('clicker')">🪙 Монетки</button>
+<button onclick="show('reaction')">⚡ Проверка реакции</button>
+<button onclick="show('home')">🏠 Назад</button>
+</main>
+
+<main id="store" hidden>
+<h2>🛒 Магазин</h2>
+<div class="card">
+<p>Здесь будет каталог игр.</p>
+<p>Новые игры появятся позже!</p>
+</div>
+<button onclick="show('home')">🏠 Назад</button>
+</main>
+
+<main id="profile" hidden>
+<h2>👤 Профиль</h2>
+<div class="card">
+Имя игрока: Player 1
+<br><br>
+Система: XBOX OS 1.0
+</div>
+<button onclick="show('home')">🏠 Назад</button>
+</main>
+
+<main id="settings" hidden>
+<h2>⚙️ Настройки</h2>
+<button onclick="alert('XBOX OS 1.0')">Информация о системе</button>
+<button onclick="if(confirm('Перезапустить приложение?')) location.reload()">🔄 Перезапуск</button>
+<button onclick="if(confirm('Сбросить настройки?')) localStorage.clear(); location.reload()">♻️ Сброс настроек</button>
+<button onclick="show('home')">🏠 Назад</button>
+</main>
+
+<main id="clicker" hidden>
+<h2>🪙 Монетки</h2>
+<p>Монетки: <span id="coins">0</span></p>
+<button onclick="addCoin()">Нажми, чтобы заработать монетку!</button>
+<button onclick="show('games')">Назад</button>
+</main>
+
+<main id="reaction" hidden>
+<h2>⚡ Проверка реакции</h2>
+<p id="reactionText">Нажми кнопку, когда будешь готов!</p>
+<button onclick="startReaction()">Начать</button>
+<button onclick="show('games')">Назад</button>
+</main>
+
+<footer>XBOX OS © 2026</footer>
+
+<script>
+function show(page) {
+  document.querySelectorAll('main').forEach(el => {
+    el.hidden = true;
+  });
+  document.getElementById(page).hidden = false;
+}
+
+let coins = 0;
+
+function addCoin() {
+  coins++;
+  document.getElementById('coins').textContent = coins;
+}
+
+function startReaction() {
+  const text = document.getElementById('reactionText');
+  text.textContent = 'Готовься...';
+  setTimeout(() => {
+    text.textContent = 'Нажми кнопку! ⚡';
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
